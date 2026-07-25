@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-07-25
+
 ### Added
 
 - `vcs.ref.head.type` attribute (always `"branch"`, derived from `RAILWAY_GIT_BRANCH`).
