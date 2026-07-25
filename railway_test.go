@@ -55,6 +55,7 @@ func TestDetect_OK(t *testing.T) {
 		semconv.VCSRepositoryName("my-repo"),
 		semconv.VCSOwnerName("my-org"),
 		semconv.VCSRefHeadTypeBranch,
+		semconv.VCSProviderNameGithub,
 	)
 	assert.Equal(t, expected, res)
 }
@@ -95,6 +96,7 @@ func TestDetect_PartialEnv(t *testing.T) {
 		semconv.VCSRepositoryNameKey,
 		semconv.VCSOwnerNameKey,
 		semconv.VCSRefHeadTypeKey,
+		semconv.VCSProviderNameKey,
 		semconv.ServiceInstanceIDKey,
 		semconv.DeploymentIDKey,
 	}
@@ -114,6 +116,18 @@ func TestDetect_GitBranchOnly(t *testing.T) {
 	val, ok := res.Set().Value(semconv.VCSRefHeadTypeKey)
 	assert.True(t, ok, "expected vcs.ref.head.type to be present")
 	assert.Equal(t, semconv.VCSRefHeadTypeBranch.Value, val)
+}
+
+func TestDetect_GitRepoOwnerOnly(t *testing.T) {
+	t.Setenv(projectIDEnvVar, "project-123")
+	t.Setenv(gitRepoOwnerEnvVar, "my-org")
+
+	res, err := NewResourceDetector().Detect(t.Context())
+	require.NoError(t, err)
+
+	val, ok := res.Set().Value(semconv.VCSProviderNameKey)
+	assert.True(t, ok, "expected vcs.provider.name to be present")
+	assert.Equal(t, semconv.VCSProviderNameGithub.Value, val)
 }
 
 func TestDetect_WithAttributeFilter(t *testing.T) {

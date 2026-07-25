@@ -123,6 +123,11 @@ func (d *ResourceDetector) Detect(_ context.Context) (*resource.Resource, error)
 		attrs = append(attrs, semconv.VCSRefHeadTypeBranch)
 	}
 
+	// Railway's git integration is GitHub-only today.
+	if os.Getenv(gitRepoOwnerEnvVar) != "" {
+		attrs = append(attrs, semconv.VCSProviderNameGithub)
+	}
+
 	if d.cfg.filter != nil {
 		filtered := attrs[:0]
 		for _, kv := range attrs {

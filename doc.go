@@ -24,6 +24,8 @@ corresponding environment variable is set:
     Railway only deploys from branches, never tags)
   - vcs.repository.name (from RAILWAY_GIT_REPO_NAME)
   - vcs.owner.name (from RAILWAY_GIT_REPO_OWNER)
+  - vcs.provider.name (always "github" when RAILWAY_GIT_REPO_OWNER is set,
+    since Railway's git integration is GitHub-only today)
 
 RAILWAY_PROJECT_ID, RAILWAY_ENVIRONMENT_ID, and RAILWAY_SERVICE_ID have no
 generic semantic convention equivalent, so they are reported under a

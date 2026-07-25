@@ -60,6 +60,7 @@ following resource attributes when the corresponding variable is set:
 | `vcs.ref.head.type` | _(always `branch` when `RAILWAY_GIT_BRANCH` is set)_ | `branch` |
 | `vcs.repository.name` | `RAILWAY_GIT_REPO_NAME` | `my-repo` |
 | `vcs.owner.name` | `RAILWAY_GIT_REPO_OWNER` | `my-org` |
+| `vcs.provider.name` | _(always `github` when `RAILWAY_GIT_REPO_OWNER` is set)_ | `github` |
 | `railway.project.id` | `RAILWAY_PROJECT_ID` | `2b6b...` |
 | `railway.environment.id` | `RAILWAY_ENVIRONMENT_ID` | `9c1a...` |
 | `railway.service.id` | `RAILWAY_SERVICE_ID` | `7e4d...` |
