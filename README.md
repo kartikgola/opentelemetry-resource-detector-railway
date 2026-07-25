@@ -48,7 +48,7 @@ following resource attributes when the corresponding variable is set:
 
 | Resource Attribute | Railway Environment Variable | Example Value |
 | --- | --- | --- |
-| `cloud.provider` | _(always set to `railway`)_ | `railway` |
+| `cloud.provider` | _(always set to `railway`)_ | `railway` |[^1]
 | `cloud.region` | `RAILWAY_REPLICA_REGION` | `us-west1` |
 | `service.namespace` | `RAILWAY_PROJECT_NAME` | `my-project` |
 | `service.name` | `RAILWAY_SERVICE_NAME` | `my-service` |
@@ -76,6 +76,14 @@ networking configuration (`RAILWAY_PUBLIC_DOMAIN`, `RAILWAY_PRIVATE_DOMAIN`,
 internal rollback pointer `RAILWAY_SNAPSHOT_ID`, and the free-form
 `RAILWAY_GIT_COMMIT_MESSAGE` / `RAILWAY_GIT_AUTHOR` variables. See
 [doc.go](./doc.go) for the full reasoning.
+
+The `vcs.*` attributes are still Release Candidate stability upstream, not
+yet Stable, and have been renamed before - expect they could change again in
+a future semantic-conventions release.
+
+[^1]: `railway` isn't one of the well-known values in the `cloud.provider`
+registry (`aws`, `gcp`, `azure`, `heroku`, ...). The specification allows a
+custom value when the provider isn't listed, which is what's used here.
 
 ## Useful links
 

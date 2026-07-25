@@ -11,7 +11,9 @@ According to semantic conventions for [cloud], [service], [deployment], and
 [vcs] attributes, each of the following attributes is added if the
 corresponding environment variable is set:
 
-  - cloud.provider (always "railway")
+  - cloud.provider (always "railway" - not one of the well-known values in
+    the cloud.provider registry, but the specification explicitly allows a
+    custom value when the provider isn't listed)
   - cloud.region (from RAILWAY_REPLICA_REGION)
   - service.namespace (from RAILWAY_PROJECT_NAME)
   - service.name (from RAILWAY_SERVICE_NAME)
@@ -48,6 +50,11 @@ resource attributes:
   - RAILWAY_GIT_COMMIT_MESSAGE, RAILWAY_GIT_AUTHOR: free-form text with no
     corresponding semantic convention; resource attributes are expected to
     be low-cardinality and stable.
+
+The vcs.* attributes are still Release Candidate stability in the semantic
+conventions registry, not yet Stable. They've been renamed before (e.g.
+vcs.repository.ref.name became vcs.ref.head.name) and could be renamed
+again in a future semantic-conventions release.
 
 [cloud]: https://github.com/open-telemetry/semantic-conventions/blob/main/docs/resource/cloud.md
 [service]: https://github.com/open-telemetry/semantic-conventions/blob/main/docs/resource/README.md
