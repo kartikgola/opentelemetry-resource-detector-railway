@@ -117,6 +117,12 @@ func (d *ResourceDetector) Detect(_ context.Context) (*resource.Resource, error)
 		}
 	}
 
+	// Railway only deploys from branches, never tags, so this is always
+	// "branch" whenever a git ref is known.
+	if os.Getenv(gitBranchEnvVar) != "" {
+		attrs = append(attrs, semconv.VCSRefHeadTypeBranch)
+	}
+
 	if d.cfg.filter != nil {
 		filtered := attrs[:0]
 		for _, kv := range attrs {

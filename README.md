@@ -57,6 +57,7 @@ following resource attributes when the corresponding variable is set:
 | `deployment.id` | `RAILWAY_DEPLOYMENT_ID` | `f47a...` |
 | `vcs.ref.head.revision` | `RAILWAY_GIT_COMMIT_SHA` | `e613495...` |
 | `vcs.ref.head.name` | `RAILWAY_GIT_BRANCH` | `main` |
+| `vcs.ref.head.type` | _(always `branch` when `RAILWAY_GIT_BRANCH` is set)_ | `branch` |
 | `vcs.repository.name` | `RAILWAY_GIT_REPO_NAME` | `my-repo` |
 | `vcs.owner.name` | `RAILWAY_GIT_REPO_OWNER` | `my-org` |
 | `railway.project.id` | `RAILWAY_PROJECT_ID` | `2b6b...` |

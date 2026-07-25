@@ -20,6 +20,8 @@ corresponding environment variable is set:
   - deployment.id (from RAILWAY_DEPLOYMENT_ID)
   - vcs.ref.head.revision (from RAILWAY_GIT_COMMIT_SHA)
   - vcs.ref.head.name (from RAILWAY_GIT_BRANCH)
+  - vcs.ref.head.type (always "branch" when RAILWAY_GIT_BRANCH is set, since
+    Railway only deploys from branches, never tags)
   - vcs.repository.name (from RAILWAY_GIT_REPO_NAME)
   - vcs.owner.name (from RAILWAY_GIT_REPO_OWNER)
 
