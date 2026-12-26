@@ -6,7 +6,7 @@ import (
 
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/sdk/resource"
-	semconv "go.opentelemetry.io/otel/semconv/v1.41.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 // For a complete list of Railway-provided environment variables, see:
@@ -115,6 +115,17 @@ func (d *ResourceDetector) Detect(_ context.Context) (*resource.Resource, error)
 		if v := os.Getenv(ea.envVar); v != "" {
 			attrs = append(attrs, ea.toAttr(v))
 		}
+	}
+
+	// Same definition Railway uses for OTEL_SERVICE_VERSION, which the Go SDK
+	// does not read: the commit SHA, or the deployment ID for deployments
+	// without one (Docker image and CLI deployments).
+	version := os.Getenv(gitCommitSHAEnvVar)
+	if version == "" {
+		version = os.Getenv(deploymentIDEnvVar)
+	}
+	if version != "" {
+		attrs = append(attrs, semconv.ServiceVersion(version))
 	}
 
 	// Railway only deploys from branches, never tags, so this is always

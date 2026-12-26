@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `service.version` attribute, derived from `RAILWAY_GIT_COMMIT_SHA` with
+  `RAILWAY_DEPLOYMENT_ID` as a fallback. This matches the value Railway sets
+  in `OTEL_SERVICE_VERSION`, which the Go SDK does not read.
+
+### Changed
+
+- Upgraded to `go.opentelemetry.io/otel` v1.48.0 and semantic conventions
+  v1.45.0. The minimum supported Go version is now 1.26.
+- Documented passing `resource.WithFromEnv()` after the detector so that
+  `OTEL_SERVICE_NAME` takes precedence.
+
+### Fixed
+
+- `conflicting Schema URL` error when combining the detector with
+  `resource.WithTelemetrySDK()` or `resource.Default()` on SDK v1.48.0.
+
 ## [0.2.0] - 2026-07-25
 
 ### Added

@@ -17,6 +17,8 @@ corresponding environment variable is set:
   - cloud.region (from RAILWAY_REPLICA_REGION)
   - service.namespace (from RAILWAY_PROJECT_NAME)
   - service.name (from RAILWAY_SERVICE_NAME)
+  - service.version (from RAILWAY_GIT_COMMIT_SHA, or RAILWAY_DEPLOYMENT_ID
+    when there is no commit SHA)
   - service.instance.id (from RAILWAY_REPLICA_ID)
   - deployment.environment.name (from RAILWAY_ENVIRONMENT_NAME)
   - deployment.id (from RAILWAY_DEPLOYMENT_ID)
@@ -50,6 +52,9 @@ resource attributes:
   - RAILWAY_GIT_COMMIT_MESSAGE, RAILWAY_GIT_AUTHOR: free-form text with no
     corresponding semantic convention; resource attributes are expected to
     be low-cardinality and stable.
+
+The service.name reported here overrides OTEL_SERVICE_NAME unless
+[resource.WithFromEnv] is passed to [resource.New] after this detector.
 
 The vcs.* attributes are still Release Candidate stability in the semantic
 conventions registry, not yet Stable. They've been renamed before (e.g.

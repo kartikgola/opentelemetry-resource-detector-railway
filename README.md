@@ -27,6 +27,7 @@ func main() {
 	res, err := resource.New(
 		context.Background(),
 		resource.WithDetectors(railway.NewResourceDetector()),
+		resource.WithFromEnv(), // last, so OTEL_* variables take precedence
 	)
 	if err != nil {
 		log.Fatal(err)
@@ -40,6 +41,18 @@ func main() {
 `Detect` returns an empty resource, with no error, when the process is not
 running on Railway.
 
+Options passed to `resource.New` later win. Keep `resource.WithFromEnv()` after
+the detector, otherwise `RAILWAY_SERVICE_NAME` overrides a custom
+`OTEL_SERVICE_NAME` or `OTEL_RESOURCE_ATTRIBUTES`.
+
+### Compatibility
+
+OpenTelemetry Go reports a `conflicting Schema URL` error when merging
+resources built against different semantic-conventions versions. This module
+uses the same version as the SDK release it requires (semconv v1.45.0,
+`go.opentelemetry.io/otel/sdk` v1.48.0). If you see that error after upgrading
+the SDK, check for a newer release of this module.
+
 ## Attributes
 
 The detector reads Railway's [provider-injected environment
@@ -52,6 +65,7 @@ following resource attributes when the corresponding variable is set:
 | `cloud.region` | `RAILWAY_REPLICA_REGION` | `us-west1` |
 | `service.namespace` | `RAILWAY_PROJECT_NAME` | `my-project` |
 | `service.name` | `RAILWAY_SERVICE_NAME` | `my-service` |
+| `service.version` | `RAILWAY_GIT_COMMIT_SHA`, or `RAILWAY_DEPLOYMENT_ID` when there is no commit SHA | `e613495...` |
 | `service.instance.id` | `RAILWAY_REPLICA_ID` | `9d2f...` |
 | `deployment.environment.name` | `RAILWAY_ENVIRONMENT_NAME` | `production` |
 | `deployment.id` | `RAILWAY_DEPLOYMENT_ID` | `f47a...` |

@@ -14,6 +14,7 @@ func ExampleNewResourceDetector() {
 	res, err := resource.New(
 		context.Background(),
 		resource.WithDetectors(railway.NewResourceDetector()),
+		resource.WithFromEnv(), // last, so OTEL_* variables take precedence
 	)
 	if err != nil {
 		log.Fatal(err)

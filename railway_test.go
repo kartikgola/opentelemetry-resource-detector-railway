@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/sdk/resource"
-	semconv "go.opentelemetry.io/otel/semconv/v1.41.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 )
 
 func setFullEnv(t *testing.T) {
@@ -47,6 +47,7 @@ func TestDetect_OK(t *testing.T) {
 		semconv.DeploymentEnvironmentNameKey.String("production"),
 		ServiceIDKey.String("service-789"),
 		semconv.ServiceName("my-service"),
+		semconv.ServiceVersion("e6134959463efd8966b20e75b913cafe3f5ec"),
 		semconv.ServiceInstanceID("replica-abc"),
 		semconv.CloudRegion("us-west1"),
 		semconv.DeploymentID("deployment-def"),
@@ -98,12 +99,56 @@ func TestDetect_PartialEnv(t *testing.T) {
 		semconv.VCSRefHeadTypeKey,
 		semconv.VCSProviderNameKey,
 		semconv.ServiceInstanceIDKey,
+		semconv.ServiceVersionKey,
 		semconv.DeploymentIDKey,
 	}
 	for _, k := range absentKeys {
 		_, ok := res.Set().Value(k)
 		assert.False(t, ok, "expected attribute %s to be absent", k)
 	}
+}
+
+func TestDetect_ServiceVersionFallsBackToDeploymentID(t *testing.T) {
+	t.Setenv(projectIDEnvVar, "project-123")
+	t.Setenv(gitCommitSHAEnvVar, "")
+	t.Setenv(deploymentIDEnvVar, "deployment-def")
+
+	res, err := NewResourceDetector().Detect(t.Context())
+	require.NoError(t, err)
+
+	val, ok := res.Set().Value(semconv.ServiceVersionKey)
+	assert.True(t, ok, "expected service.version to be present")
+	assert.Equal(t, attribute.StringValue("deployment-def"), val)
+}
+
+// Merging resources with different schema URLs is an error, so the semconv
+// version used here has to match the one used by the SDK's own detectors.
+func TestDetect_SchemaURLMatchesSDK(t *testing.T) {
+	setFullEnv(t)
+
+	res, err := resource.New(
+		t.Context(),
+		resource.WithTelemetrySDK(),
+		resource.WithDetectors(NewResourceDetector()),
+	)
+	require.NoError(t, err)
+	assert.Equal(t, semconv.SchemaURL, res.SchemaURL())
+}
+
+func TestDetect_FromEnvTakesPrecedence(t *testing.T) {
+	setFullEnv(t)
+	t.Setenv("OTEL_SERVICE_NAME", "custom-name")
+
+	res, err := resource.New(
+		t.Context(),
+		resource.WithDetectors(NewResourceDetector()),
+		resource.WithFromEnv(),
+	)
+	require.NoError(t, err)
+
+	val, ok := res.Set().Value(semconv.ServiceNameKey)
+	assert.True(t, ok, "expected service.name to be present")
+	assert.Equal(t, attribute.StringValue("custom-name"), val)
 }
 
 func TestDetect_GitBranchOnly(t *testing.T) {
