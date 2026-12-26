@@ -43,6 +43,6 @@ PYEOF
 
 git add version.go CHANGELOG.md
 git commit -m "chore: release v${NEW_VERSION}"
-git tag "v${NEW_VERSION}"
+git tag -m "v${NEW_VERSION}" "v${NEW_VERSION}"
 
 echo "Tagged v${NEW_VERSION}. Push with: git push origin main --tags"
